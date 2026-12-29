@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f2ecdf;
+  --color-paper-2: #e8dfcb;
+  --color-sheet: #fffdf7;
+  --color-ink: #1c1a17;
+  --color-ink-2: #5b554b;
+  --color-tomato: #e4472a;
+  --color-moss: #2e5b3b;
+  --color-mustard: #edb841;
+  --color-sky: #a9cbd9;
+  --color-plum: #6e3b5c;
+  --color-rose: #f2b5a7;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html { background: var(--color-paper); overflow-x: clip; }
+body {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(rgba(28, 26, 23, 0.07) 1px, transparent 1px),
+    radial-gradient(rgba(28, 26, 23, 0.04) 1px, transparent 1px);
+  background-size: 22px 22px, 11px 11px;
+  background-position: 0 0, 5px 7px;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--color-mustard); color: var(--color-ink); }
+
+.display { font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: -0.02em; }
+
+/* Kalın mürekkep çerçeve + ofset gölge */
+.inked { border: 2px solid var(--color-ink); box-shadow: 4px 4px 0 var(--color-ink); }
+.inked-sm { border: 2px solid var(--color-ink); box-shadow: 2px 2px 0 var(--color-ink); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  border: 2px solid var(--color-ink); border-radius: 999px;
+  padding: .6rem 1.15rem; font-weight: 600; font-size: .95rem;
+  box-shadow: 3px 3px 0 var(--color-ink);
+  transition: transform .12s ease, box-shadow .12s ease, background .12s;
+  cursor: pointer; user-select: none; white-space: nowrap;
+}
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--color-ink); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--color-ink); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: 3px 3px 0 var(--color-ink); }
+.btn-primary { background: var(--color-tomato); color: var(--color-sheet); }
+.btn-moss { background: var(--color-moss); color: var(--color-sheet); }
+.btn-ghost { background: var(--color-sheet); color: var(--color-ink); }
+.btn-mustard { background: var(--color-mustard); color: var(--color-ink); }
+
+.field {
+  width: 100%; background: var(--color-sheet); border: 2px solid var(--color-ink);
+  border-radius: 12px; padding: .7rem .9rem; font: inherit; outline: none;
+  transition: box-shadow .12s;
+}
+.field:focus { box-shadow: 3px 3px 0 var(--color-tomato); }
+.field[aria-invalid="true"] { border-color: var(--color-tomato); background: #fff3ef; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: .35rem;
+  border: 2px solid var(--color-ink); border-radius: 999px; padding: .3rem .8rem;
+  font-weight: 600; font-size: .85rem; background: var(--color-sheet); cursor: pointer;
+  transition: background .12s, transform .12s;
+}
+.chip:hover { transform: rotate(-2deg); }
+.chip[aria-pressed="true"] { background: var(--color-ink); color: var(--color-sheet); }
+
+.label-mono { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; }
+
+/* ---------- İlan kâğıdı ---------- */
+.flyer {
+  position: relative; background: var(--color-sheet);
+  border: 1.5px solid rgba(28,26,23,.85);
+  box-shadow: 0 1px 0 rgba(0,0,0,.05), 6px 10px 18px -8px rgba(28,26,23,.35);
+  transition: transform .25s cubic-bezier(.2,.9,.3,1.3), box-shadow .25s;
+}
+.flyer:hover { transform: rotate(0deg) translateY(-6px) scale(1.015) !important; box-shadow: 10px 18px 28px -10px rgba(28,26,23,.45); z-index: 2; }
+.tape {
+  position: absolute; top: -12px; left: 50%; width: 92px; height: 26px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(237, 184, 65, .72);
+  border-left: 2px dashed rgba(255,255,255,.35); border-right: 2px dashed rgba(255,255,255,.35);
+  mix-blend-mode: multiply; z-index: 3;
+}
+.tabs { display: flex; border-top: 1.5px dashed rgba(28,26,23,.6); height: 66px; }
+.tabs > span {
+  flex: 1; writing-mode: vertical-rl; transform: rotate(180deg);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: .58rem; letter-spacing: .08em; font-weight: 600;
+  border-left: 1.5px dashed rgba(28,26,23,.45); color: var(--color-ink-2);
+}
+.tabs > span:last-child { border-left: none; }
+.tabs > span.torn {
+  color: transparent; border-left-color: transparent;
+  background: linear-gradient(var(--color-paper), var(--color-paper));
+  clip-path: polygon(0 0,100% 0,100% 82%,85% 88%,70% 80%,52% 90%,35% 82%,18% 91%,0 84%);
+  opacity: .9;
+}
+
+/* ---------- Durum hattı (metro) ---------- */
+.station { width: 22px; height: 22px; border-radius: 999px; border: 3px solid var(--color-ink); background: var(--color-sheet); position: relative; z-index: 1; }
+.station.done { background: var(--color-ink); }
+.station.now { background: var(--color-tomato); }
+.station.now::after {
+  content: ""; position: absolute; inset: -8px; border-radius: 999px; border: 2px solid var(--color-tomato);
+  animation: ping 1.6s cubic-bezier(0,0,.2,1) infinite;
+}
+@keyframes ping { 0% { transform: scale(.6); opacity: 1 } 100% { transform: scale(1.4); opacity: 0 } }
+
+/* ---------- Teslim bileti ---------- */
+.ticket {
+  position: relative; background: var(--color-mustard); border: 2px solid var(--color-ink); border-radius: 18px;
+  --notch: 16px;
+  -webkit-mask: radial-gradient(circle var(--notch) at 0 50%, transparent 98%, #000) left/51% 100% no-repeat,
+                radial-gradient(circle var(--notch) at 100% 50%, transparent 98%, #000) right/51% 100% no-repeat;
+          mask: radial-gradient(circle var(--notch) at 0 50%, transparent 98%, #000) left/51% 100% no-repeat,
+                radial-gradient(circle var(--notch) at 100% 50%, transparent 98%, #000) right/51% 100% no-repeat;
+}
+.perf { border-top: 3px dotted var(--color-ink); }
+
+.stamp {
+  display: inline-block; font-family: var(--font-mono); font-weight: 800; letter-spacing: .12em;
+  border: 3px double currentColor; padding: .25rem .6rem; transform: rotate(-6deg); text-transform: uppercase;
+}
+
+.marquee { display: flex; gap: 3rem; animation: marquee 38s linear infinite; width: max-content; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.reveal { animation: reveal .5s cubic-bezier(.2,.9,.3,1.2) both; }
+@keyframes reveal { from { opacity: 0; transform: translateY(14px) rotate(var(--r, 0deg)); } to { opacity: 1; transform: translateY(0) rotate(var(--r, 0deg)); } }
+
+.squiggle { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M0 4 Q6 0 12 4 T24 4' fill='none' stroke='%23e4472a' stroke-width='2.5'/%3E%3C/svg%3E") repeat-x bottom / 24px 8px; padding-bottom: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
